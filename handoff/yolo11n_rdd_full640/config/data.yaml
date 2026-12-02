@@ -1,0 +1,13 @@
+# Replace this with the absolute path to the extracted dataset directory.
+# That directory must contain images/train and images/val.
+path: /path/to/roadfusion-rdd2022-full-640
+
+train: images/train
+val: images/val
+
+names:
+  0: alligator crack
+  1: longitudinal crack
+  2: other corruption
+  3: pothole
+  4: transverse crack
