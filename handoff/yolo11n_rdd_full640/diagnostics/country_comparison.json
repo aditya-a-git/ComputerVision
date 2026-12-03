@@ -1,0 +1,400 @@
+{
+  "weights": "kaggle_training_files/yolo11n_rdd_full640/roadfusion_kaggle_full/runs/yolo11n_rdd_full640/weights/best.pt",
+  "imgsz": 640,
+  "device": 0,
+  "countries": {
+    "China_Drone": {
+      "images": 537,
+      "mAP50": 0.6681435628296797,
+      "mAP50_95": 0.40460918674339724,
+      "precision": 0.7368145493050686,
+      "recall": 0.6368354943141541,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 59,
+          "Instances": 65,
+          "Box-P": 0.55898,
+          "Box-R": 0.41538,
+          "Box-F1": 0.4766,
+          "mAP50": 0.4639,
+          "mAP75": 0.30155,
+          "mAP50-95": 0.27544
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 232,
+          "Instances": 334,
+          "Box-P": 0.67854,
+          "Box-R": 0.73054,
+          "Box-F1": 0.70358,
+          "mAP50": 0.7447,
+          "mAP75": 0.39473,
+          "mAP50-95": 0.418
+        },
+        {
+          "Class": "pothole",
+          "Images": 12,
+          "Instances": 15,
+          "Box-P": 0.97674,
+          "Box-R": 0.6,
+          "Box-F1": 0.74336,
+          "mAP50": 0.68344,
+          "mAP75": 0.5913,
+          "mAP50-95": 0.47986
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 237,
+          "Instances": 282,
+          "Box-P": 0.73299,
+          "Box-R": 0.80142,
+          "Box-F1": 0.76568,
+          "mAP50": 0.78054,
+          "mAP75": 0.46246,
+          "mAP50-95": 0.44514
+        }
+      ]
+    },
+    "China_MotorBike": {
+      "images": 442,
+      "mAP50": 0.9032934345657689,
+      "mAP50_95": 0.577928484797136,
+      "precision": 0.8675634776323126,
+      "recall": 0.8254813556057582,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 106,
+          "Instances": 142,
+          "Box-P": 0.87758,
+          "Box-R": 0.84507,
+          "Box-F1": 0.86102,
+          "mAP50": 0.92745,
+          "mAP75": 0.70798,
+          "mAP50-95": 0.64026
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 329,
+          "Instances": 593,
+          "Box-P": 0.82266,
+          "Box-R": 0.78078,
+          "Box-F1": 0.80117,
+          "mAP50": 0.84806,
+          "mAP75": 0.61463,
+          "mAP50-95": 0.5526
+        },
+        {
+          "Class": "pothole",
+          "Images": 38,
+          "Instances": 58,
+          "Box-P": 0.90548,
+          "Box-R": 0.89655,
+          "Box-F1": 0.90099,
+          "mAP50": 0.96594,
+          "mAP75": 0.61949,
+          "mAP50-95": 0.58145
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 164,
+          "Instances": 254,
+          "Box-P": 0.86453,
+          "Box-R": 0.77953,
+          "Box-F1": 0.81983,
+          "mAP50": 0.87172,
+          "mAP75": 0.59444,
+          "mAP50-95": 0.53741
+        }
+      ]
+    },
+    "Czech": {
+      "images": 649,
+      "mAP50": 0.4237371551698324,
+      "mAP50_95": 0.17378116781660835,
+      "precision": 0.4775336255308365,
+      "recall": 0.394858586572769,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 34,
+          "Instances": 44,
+          "Box-P": 0.47801,
+          "Box-R": 0.43182,
+          "Box-F1": 0.45374,
+          "mAP50": 0.44535,
+          "mAP75": 0.16873,
+          "mAP50-95": 0.21799
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 165,
+          "Instances": 221,
+          "Box-P": 0.52081,
+          "Box-R": 0.46721,
+          "Box-F1": 0.49256,
+          "mAP50": 0.47561,
+          "mAP75": 0.1189,
+          "mAP50-95": 0.19997
+        },
+        {
+          "Class": "pothole",
+          "Images": 39,
+          "Instances": 58,
+          "Box-P": 0.47488,
+          "Box-R": 0.24138,
+          "Box-F1": 0.32007,
+          "mAP50": 0.3337,
+          "mAP75": 0.02079,
+          "mAP50-95": 0.10504
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 66,
+          "Instances": 82,
+          "Box-P": 0.43643,
+          "Box-R": 0.43902,
+          "Box-F1": 0.43772,
+          "mAP50": 0.44029,
+          "mAP75": 0.09363,
+          "mAP50-95": 0.17212
+        }
+      ]
+    },
+    "India": {
+      "images": 1845,
+      "mAP50": 0.3926561704592505,
+      "mAP50_95": 0.18505987526162315,
+      "precision": 0.4581953134636002,
+      "recall": 0.41217605962535425,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 393,
+          "Instances": 455,
+          "Box-P": 0.57173,
+          "Box-R": 0.57143,
+          "Box-F1": 0.57158,
+          "mAP50": 0.58742,
+          "mAP75": 0.22903,
+          "mAP50-95": 0.2846
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 271,
+          "Instances": 384,
+          "Box-P": 0.484,
+          "Box-R": 0.40104,
+          "Box-F1": 0.43863,
+          "mAP50": 0.37209,
+          "mAP75": 0.12651,
+          "mAP50-95": 0.17029
+        },
+        {
+          "Class": "other corruption",
+          "Images": 207,
+          "Instances": 246,
+          "Box-P": 0.42201,
+          "Box-R": 0.53721,
+          "Box-F1": 0.47269,
+          "mAP50": 0.42774,
+          "mAP75": 0.22098,
+          "mAP50-95": 0.2306
+        },
+        {
+          "Class": "pothole",
+          "Images": 344,
+          "Instances": 735,
+          "Box-P": 0.49834,
+          "Box-R": 0.39736,
+          "Box-F1": 0.44216,
+          "mAP50": 0.40172,
+          "mAP75": 0.10185,
+          "mAP50-95": 0.16488
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 23,
+          "Instances": 26,
+          "Box-P": 0.31489,
+          "Box-R": 0.15385,
+          "Box-F1": 0.2067,
+          "mAP50": 0.17431,
+          "mAP75": 0.03791,
+          "mAP50-95": 0.07492
+        }
+      ]
+    },
+    "Japan": {
+      "images": 2168,
+      "mAP50": 0.5819543876725846,
+      "mAP50_95": 0.30686001084872483,
+      "precision": 0.6071083170345977,
+      "recall": 0.5639561084146869,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 988,
+          "Instances": 1295,
+          "Box-P": 0.66719,
+          "Box-R": 0.65097,
+          "Box-F1": 0.65898,
+          "mAP50": 0.68317,
+          "mAP75": 0.36523,
+          "mAP50-95": 0.3702
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 575,
+          "Instances": 839,
+          "Box-P": 0.57915,
+          "Box-R": 0.45888,
+          "Box-F1": 0.51205,
+          "mAP50": 0.50499,
+          "mAP75": 0.18728,
+          "mAP50-95": 0.24086
+        },
+        {
+          "Class": "other corruption",
+          "Images": 803,
+          "Instances": 1000,
+          "Box-P": 0.61364,
+          "Box-R": 0.769,
+          "Box-F1": 0.68259,
+          "mAP50": 0.73204,
+          "mAP75": 0.54744,
+          "mAP50-95": 0.47557
+        },
+        {
+          "Class": "pothole",
+          "Images": 293,
+          "Instances": 472,
+          "Box-P": 0.6018,
+          "Box-R": 0.5,
+          "Box-F1": 0.5462,
+          "mAP50": 0.52441,
+          "mAP75": 0.19257,
+          "mAP50-95": 0.24959
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 479,
+          "Instances": 855,
+          "Box-P": 0.57376,
+          "Box-R": 0.44094,
+          "Box-F1": 0.49865,
+          "mAP50": 0.46516,
+          "mAP75": 0.12579,
+          "mAP50-95": 0.19807
+        }
+      ]
+    },
+    "Norway": {
+      "images": 1264,
+      "mAP50": 0.23391320434386167,
+      "mAP50_95": 0.1116819480152316,
+      "precision": 0.3799406199032781,
+      "recall": 0.22580616025404127,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 51,
+          "Instances": 71,
+          "Box-P": 0.37565,
+          "Box-R": 0.25352,
+          "Box-F1": 0.30273,
+          "mAP50": 0.29219,
+          "mAP75": 0.17783,
+          "mAP50-95": 0.17283
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 396,
+          "Instances": 1341,
+          "Box-P": 0.42078,
+          "Box-R": 0.3311,
+          "Box-F1": 0.37059,
+          "mAP50": 0.31889,
+          "mAP75": 0.13984,
+          "mAP50-95": 0.15967
+        },
+        {
+          "Class": "pothole",
+          "Images": 37,
+          "Instances": 70,
+          "Box-P": 0.31946,
+          "Box-R": 0.06054,
+          "Box-F1": 0.10179,
+          "mAP50": 0.09309,
+          "mAP75": 0.00278,
+          "mAP50-95": 0.03375
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 150,
+          "Instances": 248,
+          "Box-P": 0.40387,
+          "Box-R": 0.25806,
+          "Box-F1": 0.31491,
+          "mAP50": 0.23148,
+          "mAP75": 0.05368,
+          "mAP50-95": 0.08047
+        }
+      ]
+    },
+    "United_States": {
+      "images": 771,
+      "mAP50": 0.6517311274370621,
+      "mAP50_95": 0.38262083605234404,
+      "precision": 0.662841651032554,
+      "recall": 0.6154977854568001,
+      "classes": [
+        {
+          "Class": "alligator crack",
+          "Images": 130,
+          "Instances": 148,
+          "Box-P": 0.68216,
+          "Box-R": 0.63808,
+          "Box-F1": 0.65938,
+          "mAP50": 0.70519,
+          "mAP75": 0.51369,
+          "mAP50-95": 0.44867
+        },
+        {
+          "Class": "longitudinal crack",
+          "Images": 623,
+          "Instances": 1061,
+          "Box-P": 0.59073,
+          "Box-R": 0.82564,
+          "Box-F1": 0.6887,
+          "mAP50": 0.75841,
+          "mAP75": 0.47813,
+          "mAP50-95": 0.45229
+        },
+        {
+          "Class": "pothole",
+          "Images": 19,
+          "Instances": 25,
+          "Box-P": 0.7977,
+          "Box-R": 0.31586,
+          "Box-F1": 0.45253,
+          "mAP50": 0.45691,
+          "mAP75": 0.3117,
+          "mAP50-95": 0.28799
+        },
+        {
+          "Class": "transverse crack",
+          "Images": 368,
+          "Instances": 529,
+          "Box-P": 0.58078,
+          "Box-R": 0.68242,
+          "Box-F1": 0.62751,
+          "mAP50": 0.68642,
+          "mAP75": 0.29715,
+          "mAP50-95": 0.34153
+        }
+      ]
+    }
+  }
+}

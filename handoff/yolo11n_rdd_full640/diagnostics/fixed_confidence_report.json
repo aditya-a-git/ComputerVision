@@ -1,0 +1,78 @@
+{
+  "settings": {
+    "confidence": 0.1,
+    "matching_iou": 0.5,
+    "nms_iou": 0.7,
+    "imgsz": 640,
+    "images": 7676,
+    "weights": "kaggle_training_files/yolo11n_rdd_full640/roadfusion_kaggle_full/runs/yolo11n_rdd_full640/weights/best.pt"
+  },
+  "classes": {
+    "alligator crack": {
+      "TP": 1476,
+      "FP": 1258,
+      "FN": 744,
+      "precision": 0.539868,
+      "recall": 0.664865,
+      "F1": 0.595882
+    },
+    "longitudinal crack": {
+      "TP": 2880,
+      "FP": 3468,
+      "FN": 1893,
+      "precision": 0.453686,
+      "recall": 0.603394,
+      "F1": 0.517939
+    },
+    "other corruption": {
+      "TP": 927,
+      "FP": 934,
+      "FN": 320,
+      "precision": 0.498119,
+      "recall": 0.743384,
+      "F1": 0.596525
+    },
+    "pothole": {
+      "TP": 679,
+      "FP": 771,
+      "FN": 754,
+      "precision": 0.468276,
+      "recall": 0.473831,
+      "F1": 0.471037
+    },
+    "transverse crack": {
+      "TP": 1413,
+      "FP": 1535,
+      "FN": 863,
+      "precision": 0.479308,
+      "recall": 0.620826,
+      "F1": 0.540965
+    }
+  },
+  "pothole_by_size": {
+    "small": {
+      "TP": 287,
+      "FP": 327,
+      "FN": 331,
+      "precision": 0.467427,
+      "recall": 0.464401,
+      "F1": 0.465909
+    },
+    "medium": {
+      "TP": 333,
+      "FP": 382,
+      "FN": 345,
+      "precision": 0.465734,
+      "recall": 0.49115,
+      "F1": 0.478105
+    },
+    "large": {
+      "TP": 59,
+      "FP": 62,
+      "FN": 78,
+      "precision": 0.487603,
+      "recall": 0.430657,
+      "F1": 0.457364
+    }
+  }
+}
