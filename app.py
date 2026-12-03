@@ -1,7 +1,6 @@
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +12,7 @@ from core.benchmark_panel import panel as environment_results
 from core.edge_lab import panel as edge_panel
 from core.data.card import explorer
 from core.data.rdd import NAMES
-from core.detector import Detection, annotate, load
+from core.detector import Detection, annotate, load, selected_weights
 from core.environment import CONDITIONS, transform
 from core.fusion import execute
 from core.replay import video_panel
@@ -30,7 +29,7 @@ PAGES = (
     "Experiments / Results",
     "About / Methods / Limits",
 )
-WEIGHTS = Path(os.getenv("ROADFUSION_WEIGHTS", "models/rdd_best.pt"))
+WEIGHTS = selected_weights()
 
 
 @st.cache_resource
@@ -41,7 +40,7 @@ def cached_model(path, modified):
 def get_model():
     if not WEIGHTS.is_file():
         st.info(
-            "Model not trained / weights missing. Run python -m scripts.train after preparing data, then copy the trained best.pt to models/rdd_best.pt."
+            f"Checkpoint missing: {WEIGHTS}. Set ROADFUSION_WEIGHTS to an available checkpoint."
         )
         return None
     try:
@@ -303,7 +302,7 @@ def main():
             st.json(json.loads(summary.read_text()), expanded=False)
         if WEIGHTS.is_file():
             st.download_button(
-                "Download local RDD checkpoint", WEIGHTS.read_bytes(), "rdd_best.pt"
+                "Download local RDD checkpoint", WEIGHTS.read_bytes(), WEIGHTS.name
             )
         if not WEIGHTS.exists():
             get_model()

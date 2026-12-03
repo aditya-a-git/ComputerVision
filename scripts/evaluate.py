@@ -1,13 +1,13 @@
 import argparse
 import json
 from pathlib import Path
-from core.detector import load
+from core.detector import load, selected_weights
 from core.data.yolo import check_layout
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--weights", default="models/rdd_best.pt")
+    p.add_argument("--weights", default=selected_weights())
     p.add_argument("--data", type=Path, default=Path("data/processed/rdd/data.yaml"))
     p.add_argument("--device", default="cpu")
     p.add_argument("--imgsz", type=int, default=640)

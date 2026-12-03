@@ -1,4 +1,5 @@
 from dataclasses import asdict, dataclass
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -17,11 +18,15 @@ class Detection:
         return asdict(self) | {"class_name": NAMES[self.cls]}
 
 
-def load(path="models/rdd_best.pt"):
-    path = Path(path)
+def selected_weights(default="models/rdd_best.pt"):
+    return Path(os.environ.get("ROADFUSION_WEIGHTS", default))
+
+
+def load(path=None):
+    path = selected_weights() if path is None else Path(path)
     if not path.is_file():
         raise FileNotFoundError(
-            "Model not trained / weights missing. See README training instructions."
+            f"Checkpoint missing: {path}. See README for checkpoint selection."
         )
     from ultralytics import YOLO
 

@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image
 
 from core.data.rdd import NAMES, public, read
-from core.detector import Detection, annotate, load, predict
+from core.detector import Detection, annotate, load, predict, selected_weights
 from core.environment import CONDITIONS, transform
 from core.metrics import class_metrics, latency
 
@@ -265,7 +265,7 @@ def benchmark(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("data/processed/demo"))
-    p.add_argument("--weights", type=Path, default=Path("models/rdd_best.pt"))
+    p.add_argument("--weights", type=Path, default=selected_weights())
     p.add_argument("--out", type=Path, default=Path("runs/environment_benchmarks"))
     p.add_argument("--limit", type=int, default=24)
     p.add_argument("--seed", type=int, default=42)

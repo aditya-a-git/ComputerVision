@@ -41,6 +41,42 @@ python -m scripts.compare --root data/processed/demo --weights models/rdd_pilot.
 
 Use the checkpoint path printed by the trainer on repeat runs. The first training invocation may download the YOLO11n initialization. For offline training supply a local YOLO11n initialization with `--base`. Streamlit only loads an existing trusted road-trained checkpoint and validates its five class names. To select another local checkpoint set `ROADFUSION_WEIGHTS`. The repository includes the deployable five-class full-data checkpoint at `models/rdd_best.pt`. A fresh checkout can immediately run Detect on a local road image. The one-epoch smoke checkpoint is separate. For a larger experiment increase the prepared sample and epochs or open [the Colab notebook](notebooks/train_yolo.ipynb), upload a zip with images/, labels/ and data.yaml at its root, and save the returned checkpoint under models/.
 
+## Select a road-defect checkpoint
+
+From the repository root in PowerShell, select a model before starting Streamlit.
+The original 320 px checkpoint is the default for all inference pages.
+
+```powershell
+$env:ROADFUSION_WEIGHTS="models/rdd_best.pt"
+streamlit run app.py
+```
+
+The 640 px experiment requires the teammate's intact `best.pt`. Once supplied
+and validated, its installation path is `models/rdd_best_640.pt`. The tracked
+`best/` tensor records are incomplete. This checkout does not ship a verified
+640 px checkpoint.
+
+```powershell
+$env:ROADFUSION_WEIGHTS="models/rdd_best_640.pt"
+streamlit run app.py
+```
+
+The [Kaggle handoff](handoff/yolo11n_rdd_full640/) preserves the original
+configuration, CSV, plots and diagnostic reports. Its epoch-100 CSV reports
+precision **0.62757**, recall **0.55258**, mAP50 **0.58813** and mAP50–95
+**0.32205** for YOLO11n trained on 30,707 images and validated on 7,676
+images at 640 px on a Tesla T4. Independent reproduction is pending.
+
+To evaluate once the verified checkpoint and complete prepared export are
+available, use the full640 preparation command below, then run:
+
+```powershell
+python -m scripts.evaluate --weights models/rdd_best_640.pt --data data/processed/full640/data.yaml --imgsz 640 --device cpu
+```
+
+The evaluation writes metrics to `evaluation.json` in the run directory.
+An explicit `--weights` takes precedence over `ROADFUSION_WEIGHTS`.
+
 ## Full RDD training
 
 The full-data checkpoint uses all 30,707 training images from the export. All 7,676 validation images are held out. Full acquisition is opt-in and reads the original signed image URLs. It retains a 320-pixel-long-edge JPEG per verified image for the CPU experiment.
@@ -101,7 +137,7 @@ python -m scripts.evaluate --data data/processed/full640/data.yaml --weights run
 ```
 
 The full preparer also accepts `--out data/processed/my_dataset` and
-`--local D:path	oerifiedoriginals` (source files must use exact export
+`--local D:\path\to\verifiedoriginals` (source files must use exact export
 filenames and match the recorded image dimensions). An existing output folder
 cannot silently switch resolutions; use a distinct folder for each image size.
 The script records its size in `preparation.json`, errors in `errors.json`,

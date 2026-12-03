@@ -4,14 +4,9 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from PIL import Image
-from ultralytics import YOLO
+from core.detector import load, selected_weights
 
-WEIGHTS = Path(
-    "kaggle_training_files/yolo11n_rdd_full640/"
-    "roadfusion_kaggle_full/runs/yolo11n_rdd_full640/"
-    "weights/best.pt"
-)
+WEIGHTS = selected_weights("models/rdd_best_640.pt")
 
 DATA = Path("data/processed/rdd_full640/data.yaml")
 CONF = 0.10
@@ -122,7 +117,7 @@ def main():
     print(f"Matching IoU: {MATCH_IOU}")
     print("Loading model...")
 
-    model = YOLO(str(WEIGHTS))
+    model = load(WEIGHTS)
     names = model.names
 
     totals = {

@@ -2,13 +2,9 @@ import json
 from pathlib import Path
 
 import yaml
-from core.detector import load
+from core.detector import load, selected_weights
 
-WEIGHTS = Path(
-    "kaggle_training_files/yolo11n_rdd_full640/"
-    "roadfusion_kaggle_full/runs/yolo11n_rdd_full640/"
-    "weights/best.pt"
-)
+WEIGHTS = selected_weights("models/rdd_best_640.pt")
 
 COUNTRY_DIR = Path("data/processed/rdd_full640/country_validation")
 OUTPUT_DIR = Path("runs/country_evaluation")

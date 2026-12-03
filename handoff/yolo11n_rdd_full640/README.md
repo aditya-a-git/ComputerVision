@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This package contains the trained YOLO11n baseline from the full RDD2022
+This package documents the trained YOLO11n baseline from the full RDD2022
 dataset. It is intended as the starting point for subsequent RoadFusion
 experiments, including YOLO11s and higher-resolution training.
 
@@ -74,11 +74,10 @@ Class mapping:
 
 ## 5. Package contents
 
-- `weights/best.pt`: best-performing checkpoint; recommended starting point
-  for new fine-tuning experiments.
-- `weights/last.pt`: final-epoch checkpoint from the original run; retained
-  for reference. The optimizer state was stripped, so it cannot resume the
-  original training run.
+The training run produced `best.pt` and `last.pt`. Neither file is included
+in this handoff. Fine-tuning below requires the intact, validated best
+checkpoint installed at `models/rdd_best_640.pt`.
+
 - `config/args.yaml`: original Ultralytics training arguments.
 - `config/data_kaggle_original.yaml`: original Kaggle dataset YAML.
 - `config/data.yaml`: portable dataset YAML template; update its path.
@@ -100,7 +99,7 @@ updating `config/data.yaml`:
 
 ```bash
 yolo detect train \
-  model=handoff/yolo11n_rdd_full640/weights/best.pt \
+  model=models/rdd_best_640.pt \
   data=handoff/yolo11n_rdd_full640/config/data.yaml \
   epochs=100 \
   imgsz=640 \
@@ -121,7 +120,7 @@ The original Kaggle training completed 100 epochs. Both `best.pt` and
 fine-tuning starting checkpoints, not resumable training-state checkpoints.
 
 Do not use `resume=True` with these files to continue the original run.
-For a new experiment, initialize from `weights/best.pt` using the
+For a new experiment, initialize from `models/rdd_best_640.pt` using the
 fine-tuning command in Section 6.
 
 The metadata file records 8.874 hours, while the final Kaggle console log

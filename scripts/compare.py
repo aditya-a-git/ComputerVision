@@ -15,7 +15,7 @@ from datasets import Dataset
 from PIL import Image
 
 from core.data.rdd import NAMES
-from core.detector import Detection, load
+from core.detector import Detection, load, selected_weights
 from core.environment import transform
 from core.fusion import execute
 from core.metrics import class_metrics, latency
@@ -28,7 +28,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("data/processed/rdd"))
-    parser.add_argument("--weights", type=Path, default=Path("models/rdd_best.pt"))
+    parser.add_argument("--weights", type=Path, default=selected_weights())
     parser.add_argument("--limit", type=int, default=24)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", type=Path, default=Path("runs/comparisons"))

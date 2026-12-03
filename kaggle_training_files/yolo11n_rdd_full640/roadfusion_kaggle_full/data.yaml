@@ -1,9 +1,0 @@
-path: /kaggle/input/datasets/abhiks1819/roadfusion-rdd2022-full-640
-train: images/train
-val: images/val
-names:
-- alligator crack
-- longitudinal crack
-- other corruption
-- pothole
-- transverse crack
